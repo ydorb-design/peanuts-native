@@ -1,0 +1,10 @@
+# Boot smoke route for scripts/regress.py (docs/development.md, The regression harness): key <TAB> value
+# FILL: the save (a loaded save into Crossbell), what the presses do and what is on screen at the shots
+save	saves/crossbell
+keys	FILL
+secs	FILL
+quick	FILL
+reach	FILL
+window	FILL	FILL
+shots	FILL
+hang	20

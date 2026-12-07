@@ -6,21 +6,18 @@ Update v458752 over the base game, SDK 22.2.8. Direct3D 11 through DXVK 1.9.1 (d
 
 ## Status
 
-Plays on Android on Turnip and on Qualcomm's own driver: boot, the opening, a movie, menus and a save, at 60 fps with sound and no crash.
+Plays on Android on Turnip and on Qualcomm's own driver: <!-- FILL: what was played on each driver, e.g. "a new game into Crossbell, walking the city and N battles" --> with sound and no crash. Needs the guest Vulkan change in #<!-- FILL: engine PR -->.
 
-| Run (AYN Thor, 2026-12-04) | Peanuts | Length by the frame-time lines | Frame time |
-|---|---|---|---|
-| Turnip | 9a70c629 plus this change | 35,885 frames, about 10 minutes | p50 16.62, p95 19.62, longest 190.99 ms |
-| System driver | abd711af (0.1.11) plus this change | 17,951 frames, about 5 minutes | p50 16.62, p95 18.88, longest 233.39 ms |
-| Turnip | abd711af (0.1.11) plus this change | 3,572 frames, about 1 minute | p50 16.62, p95 19.38, longest 176.12 ms |
-
-A movie decoded 3,479 packets into 3,479 frames on Turnip.
+| Run (AYN Thor, <!-- FILL: date -->, this branch's head) | Length by the frame-time lines | Frame time | Game speed | Memory peak (total PSS) |
+|---|---|---|---|---|
+| Turnip 27.0.0-R2 | <!-- FILL --> | <!-- FILL: p50, p95, longest (and what the longest was: a load or a movie) --> | <!-- FILL: 10 game seconds take N s --> | <!-- FILL: MB, where --> |
+| System driver | <!-- FILL --> | <!-- FILL --> | <!-- FILL --> | <!-- FILL --> |
 
 ## Tested on
 
 - AYN Thor: Snapdragon 8 Gen 2 (Adreno 740), Android 13.
-- Drivers: Turnip Gen8 V39-patched (Mesa 27.0.0-devel, git-2648b2059f, Vulkan 1.4) and the system driver (Qualcomm Adreno Vulkan Driver, build 69e13475cb).
-- The Peanuts test app (`dev.nxnative.android.peanutstest`), pack built on Linux.
+- Drivers: Turnip 27.0.0-R2 <!-- FILL: Mesa version from the log --> and the system driver (Qualcomm Adreno Vulkan Driver, build 69e13475cb).
+- The Peanuts test app (`dev.nxnative.android.peanutstest`) built from this branch; base and update <!-- FILL: imported and prepared in the app / pack built on Linux -->.
 
 ## Builds
 
@@ -41,11 +38,10 @@ A movie decoded 3,479 packets into 3,479 frames on Turnip.
 
 ## Found on this game
 
-- **A physical device per Vulkan device** (`dm/gfx/vk_android/vka_guest.c`): the game makes two instances and two devices. The host kept only the last physical device, and `vkCreateSwapchainKHR` crashed in `px_vkGetPhysicalDeviceMemoryProperties` (`pc=0`, `lr=guest_vkCreateSwapchainKHR`, line 309). The likely cause is that the game had destroyed that instance; the log has no destroy line to prove it. The game started and played after the change. Hades, the other `guest_vulkan` title, still plays with it (AYN Thor, Turnip Gen8 V39-patched, 0.1.11: 17,892 frames, about 5 minutes, p50 16.62 ms, no crash; Home and back fine as the tester reports).
+- The game makes two Vulkan devices; it needs #<!-- FILL: engine PR --> (the guest Vulkan path kept only the last device's physical device).
 
 ## Open
 
-- Battles not reached. Home and back not seen in this game's logs.
+<!-- FILL: what was not checked, if anything -->
 - The first swapchain (present mode 1, MAILBOX) has 5 Android images for the guest's 4 (`[RED]`); the game then makes another with 4.
-- Frame-rate caps and game speed not measured; memory peak not measured.
 - Not run on the Mac or an iPhone. No dual-screen companion.
